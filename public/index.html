@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>光合作用模拟实验 - 高级版</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 光合作用模拟实验 - 高级版</h1>
+            <p class="subtitle">C3/C4/CAM植物比较 | 光呼吸研究 | 日光周期 | 生长曲线</p>
+        </header>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <h2>📊 实验参数</h2>
+
+                <div class="control-group">
+                    <label>
+                        <span class="label-text">🌿 植物类型</span>
+                    </label>
+                    <div class="plant-selector">
+                        <button class="plant-btn active" data-type="C3">C3植物</button>
+                        <button class="plant-btn" data-type="C4">C4植物</button>
+                        <button class="plant-btn" data-type="CAM">CAM植物</button>
+                    </div>
+                    <p class="plant-desc" id="plantDesc">典型温带植物：小麦、水稻、大豆</p>
+                </div>
+                
+                <div class="control-group">
+                    <label>
+                        <span class="label-text">☀️ 光照强度</span>
+                        <span class="value-display" id="lightValue">50%</span>
+                    </label>
+                    <input type="range" id="lightIntensity" min="0" max="100" value="50">
+                    <div class="range-labels">
+                        <span>弱</span>
+                        <span>强</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>
+                        <span class="label-text">🌅 日光模拟</span>
+                    </label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="dayNightCycle">
+                        <label for="dayNightCycle" class="toggle-label">
+                            <span class="toggle-text">启用日夜周期</span>
+                        </label>
+                    </div>
+                    <div class="cycle-controls" id="cycleControls" style="display: none;">
+                        <label>
+                            <span class="label-text-small">周期速度:</span>
+                            <span class="value-display-small" id="cycleSpeedValue">1x</span>
+                        </label>
+                        <input type="range" id="cycleSpeed" min="0.5" max="5" step="0.5" value="1">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>
+                        <span class="label-text">💨 CO₂浓度</span>
+                        <span class="value-display" id="co2Value">0.04%</span>
+                    </label>
+                    <input type="range" id="co2Concentration" min="0.01" max="0.2" step="0.01" value="0.04">
+                    <div class="range-labels">
+                        <span>低</span>
+                        <span>高</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>
+                        <span class="label-text">🌡️ 温度</span>
+                        <span class="value-display" id="tempValue">25°C</span>
+                    </label>
+                    <input type="range" id="temperature" min="0" max="50" value="25">
+                    <div class="range-labels">
+                        <span>0°C</span>
+                        <span>50°C</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>
+                        <span class="label-text">🔬 光呼吸抑制</span>
+                        <span class="value-display" id="photorespValue">0%</span>
+                    </label>
+                    <input type="range" id="photorespInhibition" min="0" max="100" value="0">
+                    <div class="range-labels">
+                        <span>无抑制</span>
+                        <span>完全抑制</span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="startBtn" class="btn btn-primary">▶️ 开始实验</button>
+                    <button id="pauseBtn" class="btn btn-secondary">⏸️ 暂停</button>
+                    <button id="resetBtn" class="btn btn-danger">🔄 重置</button>
+                </div>
+
+                <div class="data-display">
+                    <h3>📈 实时数据</h3>
+                    <div class="data-item">
+                        <span class="data-label">植物类型:</span>
+                        <span class="data-value" id="plantType">C3</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">当前时段:</span>
+                        <span class="data-value" id="timeOfDay">☀️ 白天</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">O₂产生速率:</span>
+                        <span class="data-value" id="oxygenRate">0.00</span>
+                        <span class="data-unit">μmol/s</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">CO₂吸收速率:</span>
+                        <span class="data-value" id="co2Rate">0.00</span>
+                        <span class="data-unit">μmol/s</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">光呼吸损耗:</span>
+                        <span class="data-value" id="photorespLoss">0.00</span>
+                        <span class="data-unit">%</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">碳水化合物:</span>
+                        <span class="data-value" id="carbAccum">0.00</span>
+                        <span class="data-unit">mg</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">生物量:</span>
+                        <span class="data-value" id="biomass">0.00</span>
+                        <span class="data-unit">mg</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">实验时长:</span>
+                        <span class="data-value" id="experimentTime">0</span>
+                        <span class="data-unit">秒</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visualization-panel">
+                <div class="canvas-container">
+                    <h2>🖼️ 叶绿体光合作用演示</h2>
+                    <canvas id="simulationCanvas" width="500" height="400"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h2>📊 光合作用速率</h2>
+                    <canvas id="dataChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h2>🌱 长期生长曲线</h2>
+                    <canvas id="growthChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h2>🔬 C3/C4/CAM对比</h2>
+                    <canvas id="compareChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

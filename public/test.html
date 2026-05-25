@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>光合作用模型 - 测试验证套件</title>
+    <link rel="stylesheet" href="test.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔬 光合作用模型 - 测试验证套件</h1>
+            <p class="subtitle">自动验证光饱和点、CO₂补偿点、温度响应曲线、植物类型差异等生理特性</p>
+        </header>
+
+        <div class="controls">
+            <button id="runAllBtn" class="btn btn-primary">▶ 运行所有测试</button>
+            <button id="runLightBtn" class="btn btn-secondary">☀️ 光饱和点测试</button>
+            <button id="runCO2Btn" class="btn btn-secondary">💨 CO₂补偿点测试</button>
+            <button id="runTempBtn" class="btn btn-secondary">🌡️ 温度响应曲线</button>
+            <button id="runPlantBtn" class="btn btn-secondary">🌿 植物类型对比</button>
+            <button id="runPhotorespBtn" class="btn btn-secondary">🔬 光呼吸测试</button>
+            <button id="exportBtn" class="btn btn-info">📊 导出报告</button>
+        </div>
+
+        <div class="test-summary">
+            <h2>📋 测试摘要</h2>
+            <div class="summary-stats">
+                <div class="stat-item">
+                    <span class="stat-label">总测试数:</span>
+                    <span class="stat-value" id="totalTests">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">通过:</span>
+                    <span class="stat-value pass" id="passedTests">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">失败:</span>
+                    <span class="stat-value fail" id="failedTests">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">通过率:</span>
+                    <span class="stat-value" id="passRate">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-results" id="testResults">
+            <div class="empty-state">
+                <p>点击上方按钮运行测试，查看模型验证结果</p>
+            </div>
+        </div>
+
+        <div class="charts-container">
+            <div class="chart-card">
+                <h3>📈 光饱和响应曲线</h3>
+                <canvas id="lightChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>📉 CO₂响应曲线</h3>
+                <canvas id="co2Chart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>🌡️ 温度响应曲线</h3>
+                <canvas id="tempChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>🌿 植物类型对比</h3>
+                <canvas id="plantChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="test.js"></script>
+</body>
+</html>
